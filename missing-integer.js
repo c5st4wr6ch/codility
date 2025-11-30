@@ -26,6 +26,11 @@ each element of array A is an integer within the range [−1,000,000..1,000,000]
 function solution(A) {
     // Implement your solution here
 
+    // check for array size
+    if (A.length < 1 || A.length > 100000) {
+        return 1;
+    }
+
     // sort the array
     const sortedA = A.sort();
     
@@ -33,6 +38,12 @@ function solution(A) {
     // ideal array: 1,2,3,4,5,...
     for (let i = 0; i < sortedA.length; i++) {
         // console.log('checking ', sortedA[i]);
+
+        // check for max value of integer in the array
+        if (sortedA[i] > Math.abs(1000000)) {
+            return 1;
+        }
+
         if (sortedA[i] === smallestMissing) {
             // handle duplicate array values
             // console.log('found ', smallestMissing);
@@ -46,3 +57,5 @@ function solution(A) {
 console.log(solution([1, 3, 6, 4, 1, 2])); // expect 5
 console.log(solution([3, 2, 1])); // expect 4
 console.log(solution([-1, -3])); // expect 1
+
+// to run, type "node missing-integer.js"
